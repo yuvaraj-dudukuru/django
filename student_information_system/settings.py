@@ -23,13 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'L45fWtk9552gZaEIMYfDjnD1mDxmFz34F2MEvZAd7LC6PN87BkMIhkI3szZZbjaUkX8'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'L45fWtk9552gZaEIMYfDjnD1mDxmFz34F2MEvZAd7LC6PN87BkMIhkI3szZZbjaUkX8')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-# ALLOWED_HOSTS = ['smswithdjango.herokuapp.com']
-ALLOWED_HOSTS = ['127.0.0.1']  # Not recommended but useful in dev mode
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.pythonanywhere.com']
 
 
 # Application definition
